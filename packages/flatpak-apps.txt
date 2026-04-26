@@ -1,0 +1,10 @@
+com.discordapp.Discord
+com.mattjakeman.ExtensionManager
+com.ml4w.calendar
+com.ml4w.hyprlandsettings
+com.ml4w.settings
+com.ml4w.sidebar
+com.ml4w.welcome
+com.spotify.Client
+com.stremio.Stremio
+md.obsidian.Obsidian

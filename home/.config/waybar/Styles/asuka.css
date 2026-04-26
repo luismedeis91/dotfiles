@@ -1,0 +1,199 @@
+@define-color bg rgba(43, 16, 16, 0.82);
+@define-color bg_dark rgba(23, 7, 7, 0.95);
+@define-color bg_soft rgba(58, 23, 23, 0.90);
+
+@define-color fg #ffe1d6;
+@define-color fg_soft #f2b8a8;
+@define-color muted #b8756c;
+
+@define-color red #ff2a2a;
+@define-color red_bright #ff003c;
+@define-color red_dark #9e111c;
+
+@define-color orange #ff6a00;
+@define-color orange_bright #ff8c1a;
+@define-color yellow #ffd166;
+@define-color salmon #ff705c;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @fg;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: @bg;
+  border: 1px solid alpha(@red_bright, 0.55);
+  border-radius: 16px;
+  padding: 4px 8px;
+  margin: 6px 6px 0 6px;
+  box-shadow: 0 0 14px alpha(@red_bright, 0.35);
+}
+
+#workspaces {
+  background: transparent;
+}
+
+#workspaces button {
+  color: @muted;
+  background: transparent;
+  padding: 2px 8px;
+  margin: 0 2px;
+  border-radius: 10px;
+}
+
+#workspaces button.active {
+  color: @bg_dark;
+  background: linear-gradient(90deg, @red_bright, @orange_bright);
+  box-shadow: 0 0 12px alpha(@red_bright, 0.65);
+}
+
+#workspaces button:hover {
+  color: @fg;
+  background: alpha(@red_bright, 0.25);
+}
+
+#clock,
+#battery,
+#pulseaudio,
+#network,
+#bluetooth,
+#tray,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#custom-power,
+#custom-launcher,
+#custom-notification,
+#custom-updates,
+#custom-menu,
+#custom-wallchange,
+#custom-cliphist,
+#custom-light_dark,
+#custom-lock,
+#custom-reboot,
+#custom-quit,
+#custom-swaync,
+#idle_inhibitor {
+  color: @fg;
+  background: @bg_soft;
+  padding: 4px 10px;
+  margin: 0 3px;
+  border-radius: 11px;
+  border: 1px solid alpha(@red_bright, 0.28);
+}
+
+#clock {
+  color: @orange_bright;
+  border-color: alpha(@orange_bright, 0.65);
+  text-shadow: 0 0 6px alpha(@orange_bright, 0.55);
+}
+
+#battery {
+  color: @yellow;
+}
+
+#battery.charging {
+  color: @orange_bright;
+}
+
+#battery.critical:not(.charging) {
+  color: @red_bright;
+  background: alpha(@red_bright, 0.20);
+  animation-name: blink;
+  animation-duration: 0.7s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+#pulseaudio {
+  color: @salmon;
+}
+
+#network {
+  color: @orange_bright;
+}
+
+#bluetooth {
+  color: @fg_soft;
+}
+
+#cpu {
+  color: @red_bright;
+}
+
+#memory {
+  color: @orange;
+}
+
+#temperature {
+  color: @salmon;
+}
+
+#temperature.critical {
+  color: @red_bright;
+  background: alpha(@red_bright, 0.20);
+}
+
+#backlight {
+  color: @yellow;
+}
+
+#tray {
+  background: @bg;
+}
+
+#custom-power,
+#custom-lock,
+#custom-reboot,
+#custom-quit {
+  color: @red_bright;
+  border-color: alpha(@red_bright, 0.55);
+}
+
+#custom-launcher,
+#custom-menu {
+  color: @bg_dark;
+  background: linear-gradient(90deg, @red_bright, @orange_bright);
+  border-color: alpha(@orange_bright, 0.75);
+  box-shadow: 0 0 12px alpha(@red_bright, 0.50);
+}
+
+#custom-notification,
+#custom-swaync {
+  color: @orange_bright;
+}
+
+#custom-updates {
+  color: @yellow;
+}
+
+tooltip {
+  background: @bg_dark;
+  color: @fg;
+  border: 1px solid @red_bright;
+  border-radius: 12px;
+}
+
+tooltip label {
+  color: @fg;
+}
+
+@keyframes blink {
+  to {
+    background: @red_bright;
+    color: @bg_dark;
+  }
+}

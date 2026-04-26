@@ -1,0 +1,480 @@
+@import "/home/luismedeis/.config/waybar/wallust/colors-waybar.css";
+
+/*
+  ASUKA DYNAMIC READABLE WAYBAR
+
+  Ideia:
+  - Fundo e texto principais são fixos para manter leitura.
+  - Bordas, brilhos e detalhes usam cores do wallpaper via wallust.
+  - Temperatura, CPU, memória, bateria e hora têm contraste reforçado.
+*/
+
+/* =========================
+   CORES FIXAS DE LEITURA
+   ========================= */
+
+@define-color readable_bg rgba(18, 8, 8, 0.90);
+@define-color readable_bg_strong rgba(8, 3, 3, 0.97);
+@define-color readable_bg_soft rgba(38, 16, 16, 0.94);
+@define-color readable_bg_hover rgba(58, 23, 23, 0.96);
+
+@define-color readable_fg #ffe8df;
+@define-color readable_fg_strong #fff5ef;
+@define-color readable_muted #d49a8f;
+@define-color readable_dark #100404;
+
+/* =========================
+   CORES DINÂMICAS DO WALLPAPER
+   ========================= */
+
+@define-color accent_red @color1;
+@define-color accent_orange @color3;
+@define-color accent_yellow @color11;
+@define-color accent_alt @color9;
+@define-color accent_blue @color4;
+@define-color accent_pink @color5;
+
+/* =========================
+   BASE
+   ========================= */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @readable_fg;
+}
+
+/* =========================
+   BLOCOS PRINCIPAIS
+   ========================= */
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: @readable_bg;
+  border: 1px solid alpha(@accent_red, 0.68);
+  border-radius: 16px;
+  padding: 4px 8px;
+  margin: 6px 6px 0 6px;
+  box-shadow: 0 0 14px alpha(@accent_red, 0.38);
+}
+
+/* =========================
+   WORKSPACES
+   ========================= */
+
+#workspaces {
+  background: transparent;
+}
+
+#workspaces button {
+  color: @readable_muted;
+  background: transparent;
+  padding: 2px 8px;
+  margin: 0 2px;
+  border-radius: 10px;
+  transition: all 0.18s ease;
+}
+
+#workspaces button.active {
+  color: @readable_dark;
+  background: linear-gradient(90deg, @accent_red, @accent_orange);
+  box-shadow: 0 0 12px alpha(@accent_red, 0.75);
+  text-shadow: none;
+}
+
+#workspaces button:hover {
+  color: @readable_fg_strong;
+  background: alpha(@accent_red, 0.30);
+}
+
+#workspaces button.urgent {
+  color: #ffffff;
+  background: rgba(160, 0, 0, 0.90);
+  box-shadow: 0 0 12px rgba(255, 59, 59, 0.80);
+}
+
+/* =========================
+   MÓDULOS GERAIS
+   ========================= */
+
+#clock,
+#battery,
+#pulseaudio,
+#network,
+#bluetooth,
+#tray,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#custom-power,
+#custom-launcher,
+#custom-notification,
+#custom-updates,
+#custom-menu,
+#custom-wallchange,
+#custom-cliphist,
+#custom-light_dark,
+#custom-lock,
+#custom-reboot,
+#custom-quit,
+#custom-swaync,
+#custom-wlogout,
+#custom-hyprpicker,
+#custom-keybinds,
+#custom-weather,
+#idle_inhibitor,
+#language,
+#keyboard-state,
+#privacy,
+#mpris {
+  color: @readable_fg;
+  background: @readable_bg_soft;
+  padding: 4px 10px;
+  margin: 0 3px;
+  border-radius: 11px;
+  border: 1px solid alpha(@accent_red, 0.35);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+}
+
+#clock:hover,
+#battery:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#backlight:hover,
+#custom-menu:hover,
+#custom-launcher:hover,
+#custom-notification:hover,
+#custom-swaync:hover {
+  background: @readable_bg_hover;
+  border-color: alpha(@accent_orange, 0.75);
+}
+
+/* =========================
+   RELÓGIO
+   ========================= */
+
+#clock {
+  color: #ffb86b;
+  background: rgba(38, 16, 16, 0.96);
+  border-color: rgba(255, 184, 107, 0.80);
+  box-shadow: 0 0 10px rgba(255, 106, 0, 0.22);
+  text-shadow: 0 0 6px rgba(255, 184, 107, 0.40);
+}
+
+/* =========================
+   BATERIA
+   ========================= */
+
+#battery {
+  color: #ffd166;
+  background: rgba(38, 16, 16, 0.96);
+  border-color: rgba(255, 209, 102, 0.75);
+}
+
+#battery.charging {
+  color: #ffb86b;
+  border-color: rgba(255, 184, 107, 0.80);
+}
+
+#battery.plugged {
+  color: #ffe8df;
+  border-color: rgba(255, 232, 223, 0.55);
+}
+
+#battery.critical:not(.charging) {
+  color: #ffffff;
+  background: rgba(130, 0, 0, 0.94);
+  border-color: #ff3b3b;
+  box-shadow: 0 0 12px rgba(255, 59, 59, 0.70);
+  animation-name: blink;
+  animation-duration: 0.7s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* =========================
+   ÁUDIO
+   ========================= */
+
+#pulseaudio {
+  color: #ff9b8a;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 155, 138, 0.65);
+}
+
+#pulseaudio.muted {
+  color: @readable_muted;
+  border-color: rgba(212, 154, 143, 0.45);
+}
+
+/* =========================
+   REDE
+   ========================= */
+
+#network {
+  color: #ffb86b;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 184, 107, 0.65);
+}
+
+#network.disconnected {
+  color: #ff6a5c;
+  border-color: rgba(255, 106, 92, 0.75);
+}
+
+/* =========================
+   BLUETOOTH
+   ========================= */
+
+#bluetooth {
+  color: #ffe8df;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 232, 223, 0.45);
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @readable_muted;
+}
+
+/* =========================
+   CPU / MEMÓRIA / TEMPERATURA
+   ========================= */
+
+#cpu {
+  color: #ff6a5c;
+  background: rgba(38, 16, 16, 0.97);
+  border-color: rgba(255, 106, 92, 0.75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+}
+
+#memory {
+  color: #ffb86b;
+  background: rgba(38, 16, 16, 0.97);
+  border-color: rgba(255, 184, 107, 0.75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+}
+
+#temperature {
+  color: #ffd166;
+  background: rgba(38, 16, 16, 0.98);
+  border-color: rgba(255, 209, 102, 0.85);
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.18);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+}
+
+#temperature.critical {
+  color: #ffffff;
+  background: rgba(130, 0, 0, 0.95);
+  border-color: #ff3b3b;
+  box-shadow: 0 0 12px rgba(255, 59, 59, 0.70);
+}
+
+/* =========================
+   BRILHO
+   ========================= */
+
+#backlight {
+  color: #ffd166;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 209, 102, 0.65);
+}
+
+/* =========================
+   TRAY
+   ========================= */
+
+#tray {
+  background: rgba(18, 8, 8, 0.92);
+  border-color: alpha(@accent_red, 0.38);
+}
+
+#tray menu {
+  background: @readable_bg_strong;
+  color: @readable_fg;
+  border: 1px solid alpha(@accent_red, 0.65);
+}
+
+#tray menu menuitem {
+  color: @readable_fg;
+}
+
+#tray menu menuitem:hover {
+  background: alpha(@accent_red, 0.35);
+}
+
+/* =========================
+   LAUNCHER / MENU
+   ========================= */
+
+#custom-launcher,
+#custom-menu {
+  color: @readable_dark;
+  background: linear-gradient(90deg, @accent_red, @accent_orange);
+  border-color: alpha(@accent_orange, 0.85);
+  box-shadow: 0 0 12px alpha(@accent_red, 0.60);
+  text-shadow: none;
+}
+
+#custom-launcher:hover,
+#custom-menu:hover {
+  color: @readable_dark;
+  background: linear-gradient(90deg, @accent_orange, @accent_yellow);
+  box-shadow: 0 0 14px alpha(@accent_orange, 0.65);
+}
+
+/* =========================
+   NOTIFICAÇÕES
+   ========================= */
+
+#custom-notification,
+#custom-swaync {
+  color: #ffb86b;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 184, 107, 0.70);
+}
+
+#custom-notification.notification,
+#custom-swaync.notification {
+  color: #ffffff;
+  background: rgba(130, 0, 0, 0.88);
+  border-color: #ff3b3b;
+  box-shadow: 0 0 10px rgba(255, 59, 59, 0.55);
+}
+
+/* =========================
+   UPDATES
+   ========================= */
+
+#custom-updates {
+  color: #ffd166;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 209, 102, 0.65);
+}
+
+/* =========================
+   WALLPAPER / CLIPBOARD / LIGHT-DARK
+   ========================= */
+
+#custom-wallchange,
+#custom-cliphist,
+#custom-light_dark,
+#custom-hyprpicker,
+#custom-keybinds {
+  color: @readable_fg;
+  background: rgba(38, 16, 16, 0.94);
+  border-color: alpha(@accent_red, 0.40);
+}
+
+/* =========================
+   POWER / LOCK / REBOOT / QUIT
+   ========================= */
+
+#custom-power,
+#custom-lock,
+#custom-reboot,
+#custom-quit,
+#custom-wlogout {
+  color: #ff6a5c;
+  background: rgba(38, 16, 16, 0.96);
+  border-color: rgba(255, 106, 92, 0.75);
+}
+
+#custom-power:hover,
+#custom-lock:hover,
+#custom-reboot:hover,
+#custom-quit:hover,
+#custom-wlogout:hover {
+  color: #ffffff;
+  background: rgba(130, 0, 0, 0.92);
+  border-color: #ff3b3b;
+  box-shadow: 0 0 12px rgba(255, 59, 59, 0.65);
+}
+
+/* =========================
+   IDLE INHIBITOR
+   ========================= */
+
+#idle_inhibitor {
+  color: @readable_fg;
+  background: rgba(38, 16, 16, 0.95);
+}
+
+#idle_inhibitor.activated {
+  color: #ffd166;
+  border-color: rgba(255, 209, 102, 0.75);
+}
+
+/* =========================
+   LANGUAGE / KEYBOARD / PRIVACY
+   ========================= */
+
+#language,
+#keyboard-state,
+#privacy {
+  color: @readable_fg;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: rgba(255, 232, 223, 0.40);
+}
+
+#privacy {
+  color: #ff6a5c;
+  border-color: rgba(255, 106, 92, 0.70);
+}
+
+/* =========================
+   MPRIS / PLAYER
+   ========================= */
+
+#mpris {
+  color: @readable_fg;
+  background: rgba(38, 16, 16, 0.95);
+  border-color: alpha(@accent_red, 0.45);
+}
+
+#mpris.paused {
+  color: @readable_muted;
+}
+
+/* =========================
+   TOOLTIP
+   ========================= */
+
+tooltip {
+  background: @readable_bg_strong;
+  color: @readable_fg;
+  border: 1px solid alpha(@accent_red, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 0 14px alpha(@accent_red, 0.35);
+}
+
+tooltip label {
+  color: @readable_fg;
+  text-shadow: none;
+}
+
+/* =========================
+   ANIMAÇÃO
+   ========================= */
+
+@keyframes blink {
+  to {
+    background: #ff3b3b;
+    color: @readable_dark;
+  }
+}
